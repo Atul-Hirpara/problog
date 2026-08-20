@@ -1,9 +1,9 @@
-import {createSlice} from "@reduxjs/toolkit"
+import {createSlice} from "@reduxjs/toolkit";
 
 const initialState = {
     status : false,
     userData : null
-}
+};
 
 const authSlice = createSlice({
     name : "auth",
@@ -19,7 +19,7 @@ const authSlice = createSlice({
         }
     }
 
-})
+});
 
 export const {login , logout} = authSlice.actions;
-export default authSlice.reducer
+export default authSlice.reducer;

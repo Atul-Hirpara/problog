@@ -1,17 +1,14 @@
 
-// ALL ok
+import React , {useEffect , useState} from "react";
+import appwriteService from "../appwrite/config";
+import { Container , PostForm } from "../components";
+import { useNavigate , useParams } from "react-router-dom";
 
+function EditPost(){
 
-import React , {useEffect , useState} from "react"
-import appwriteService from "../appwrite/config"
-import { Container , PostForm } from "../components"
-import { useNavigate , useParams } from "react-router-dom"
-
-export default function EditPost(){
-
-    const [post , setPosts] = useState(null)
-    const {slug} = useParams()
-    const navigate = useNavigate()
+    const [post , setPosts] = useState(null);
+    const {slug} = useParams();
+    const navigate = useNavigate();
 
     useEffect(() => {
         if(slug){
@@ -22,9 +19,9 @@ export default function EditPost(){
             })
         }
         else{
-            navigate('/')
+            navigate('/');
         }
-    } , [slug , navigate])
+    } , [slug , navigate]);
 
     return post? (
         <div className="py-8">
@@ -32,5 +29,7 @@ export default function EditPost(){
                 <PostForm post={post}/>
             </Container>
         </div>
-    ) : null
+    ) : null;
 }
+
+export default EditPost;

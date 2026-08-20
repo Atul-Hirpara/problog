@@ -1,56 +1,74 @@
-import React , {useCallback , useEffect} from "react"
-import { useForm } from "react-hook-form"
-import {Button , RTE , Input , Select } from "../index"
-import appwriteService from "../../appwrite/config"
-import { useNavigate } from "react-router-dom"
-import { useSelector } from "react-redux"
+import React , {useCallback , useEffect} from "react";
+import { useForm, useWatch } from "react-hook-form";
+import {Button , RTE , Input , Select } from "../index";
+import appwriteService from "../../appwrite/config";
+import { useNavigate } from "react-router-dom";
+import { useSelector } from "react-redux";
 
-export default function PostForm({post}){
+function PostForm({post}){ 
 
-    const {register , handleSubmit , watch , setValue ,
-         control , getValues} = useForm({
-            defaultValues:{
-                title: post?.title || "",
-                slug: post?.slug || "",
-                content: post?.content || "",
-                status: post?.status || "active",
-            }
-         })
+    const {register, handleSubmit, setValue ,
+        control, getValues, reset} = useForm({
+            defaultValues: {
+            title: "",
+            slug: "",
+            content: "",
+            status: "active",
+            },
+        });
 
-    const navigate = useNavigate()
-    const userData = useSelector(state => state.auth.userData)
+    const title = useWatch({
+        control,
+        name: "title",
+    });
+
+    useEffect(() => {
+        if (post) {
+            reset({
+                title: post.title,
+                slug: post.$id,
+                content: post.content,
+                status: post.status,
+            });
+        }
+    }, [post, reset]);
+
+    const navigate = useNavigate();
+    const userData = useSelector(state => state.auth.userData);
 
     const submit = async(data) => {
-        if(post){
-            const file = data.image[0] ? await appwriteService.uploadFile(data.image[0]) : null
 
+        if(post){
+            const file = data.image[0] ? await appwriteService.uploadFile(data.image[0]) : null;
+            
             if(file){
-                await appwriteService.deleteFile(post.featuredImage)
+                await appwriteService.deleteFile(post.featuredImage);
             }
 
             const dbPost = await appwriteService.updatePost(post.$id , {
                 ...data , featuredImage: file ? file.$id : undefined
-            })
+            });
 
             if(dbPost){
-                navigate(`/post/${dbPost.$id}`)
+                navigate(`/post/${dbPost.$id}`);
             }
         }
         else{
-            const file = await appwriteService.uploadFile(data.image[0])
+            const file = await appwriteService.uploadFile(data.image[0]);
 
             if(file){
-                const fileId = file.$id
-                data.featuredImage = fileId
+                const fileId = file.$id;
+                data.featuredImage = fileId;
+
                 const dbPost = await appwriteService.createPost({
                     ...data,
-                    userId:userData?.$id
-                })
+                    userId: userData?.$id
+                });
 
                 if(dbPost){
-                    navigate(`/post/${dbPost.$id}`)
+                    navigate(`/post/${dbPost.$id}`);
                 }else{
-                    console.log("Failed to create post")
+                    console.log("Failed to create post");
                 }
             }
         }
@@ -63,24 +81,16 @@ export default function PostForm({post}){
             .trim()
             .toLowerCase()
             .replace(/\s+/g, "-")
-            .replace(/[^\w-]/g, "")
+            .replace(/[^\w-]/g, "");
         
-            return ""
-    }, [])
+            return "";
+    }, []);
 
     useEffect(() => {
-        const subscription = watch((value , {name}) => {
-            if(name === 'title'){
-                setValue('slug' , slugTransfer(value.title , {shouldValidate: true}))
-            }
-        })
-
-
-        return () => {
-            subscription.unsubscribe()
+        if (!post && title) {
+            setValue("slug", slugTransfer(title));
         }
-
-    } , [watch , slugTransfer , setValue])
+    }, [title, post, setValue, slugTransfer]);
 
 
     return(
@@ -137,7 +147,7 @@ export default function PostForm({post}){
                         {post && (
                             <div className="w-full mb-4 overflow-hidden rounded-lg border-2 border-slate-300 shadow-md hover:shadow-lg transition-shadow">
                                 <img
-                                    src={appwriteService.getFilePreview(post.featuredImage)}
+                                    src={appwriteService.getFileView(post.featuredImage)}
                                     alt={post.title}
                                     className="w-full h-48 object-cover hover:scale-105 transition-transform duration-300"
                                 />
@@ -164,5 +174,7 @@ export default function PostForm({post}){
                 </div>
             </div>
         </form>
-    )
+    );
 }
+
+export default PostForm;

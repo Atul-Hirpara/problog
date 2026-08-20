@@ -1,142 +1,162 @@
+import { Link } from "react-router-dom";
+import Logo from "../Logo";
 
-import {Link} from "react-router-dom"
-import Logo from "../Logo"
+function Footer() {
 
-export default function Footer(){
-    return(
-        <section className="relative overflow-hidden py-10 bg-gray-400 border border-t-2 border-t-black">
-            <div className="relative z-10 mx-auto max-w-7xl px-4">
-                <div className="-m-6 flex flex-wrap">
-                    <div className="w-full p-6 md:w-1/2 lg:w-5/12">
-                        <div className="flex h-full flex-col justify-between">
-                            <div className="mb-4 inline-flex items-center">
-                                <Logo width="100px" />
-                            </div>
-                            <div>
-                                <p className="text-sm text-gray-600">
-                                    &copy; Copyright 2023. All Rights Reserved by DevUI.
-                                </p>
-                            </div>
-                        </div>
-                    </div>
-                    <div className="w-full p-6 md:w-1/2 lg:w-2/12">
-                        <div className="h-full">
-                            <h3 className="tracking-px mb-9  text-xs font-semibold uppercase text-gray-500">
-                                Company
-                            </h3>
-                            <ul>
-                                <li className="mb-4">
-                                    <Link
-                                        className=" text-base font-medium text-gray-900 hover:text-gray-700"
-                                        to="/"
-                                    >
-                                        Features
-                                    </Link>
-                                </li>
-                                <li className="mb-4">
-                                    <Link
-                                        className=" text-base font-medium text-gray-900 hover:text-gray-700"
-                                        to="/"
-                                    >
-                                        Pricing
-                                    </Link>
-                                </li>
-                                <li className="mb-4">
-                                    <Link
-                                        className=" text-base font-medium text-gray-900 hover:text-gray-700"
-                                        to="/"
-                                    >
-                                        Affiliate Program
-                                    </Link>
-                                </li>
-                                <li>
-                                    <Link
-                                        className=" text-base font-medium text-gray-900 hover:text-gray-700"
-                                        to="/"
-                                    >
-                                        Press Kit
-                                    </Link>
-                                </li>
-                            </ul>
-                        </div>
-                    </div>
-                    <div className="w-full p-6 md:w-1/2 lg:w-2/12">
-                        <div className="h-full">
-                            <h3 className="tracking-px mb-9  text-xs font-semibold uppercase text-gray-500">
-                                Support
-                            </h3>
-                            <ul>
-                                <li className="mb-4">
-                                    <Link
-                                        className=" text-base font-medium text-gray-900 hover:text-gray-700"
-                                        to="/"
-                                    >
-                                        Account
-                                    </Link>
-                                </li>
-                                <li className="mb-4">
-                                    <Link
-                                        className=" text-base font-medium text-gray-900 hover:text-gray-700"
-                                        to="/"
-                                    >
-                                        Help
-                                    </Link>
-                                </li>
-                                <li className="mb-4">
-                                    <Link
-                                        className=" text-base font-medium text-gray-900 hover:text-gray-700"
-                                        to="/"
-                                    >
-                                        Contact Us
-                                    </Link>
-                                </li>
-                                <li>
-                                    <Link
-                                        className=" text-base font-medium text-gray-900 hover:text-gray-700"
-                                        to="/"
-                                    >
-                                        Customer Support
-                                    </Link>
-                                </li>
-                            </ul>
-                        </div>
-                    </div>
-                    <div className="w-full p-6 md:w-1/2 lg:w-3/12">
-                        <div className="h-full">
-                            <h3 className="tracking-px mb-9  text-xs font-semibold uppercase text-gray-500">
-                                Legals
-                            </h3>
-                            <ul>
-                                <li className="mb-4">
-                                    <Link
-                                        className=" text-base font-medium text-gray-900 hover:text-gray-700"
-                                        to="/"
-                                    >
-                                        Terms &amp; Conditions
-                                    </Link>
-                                </li>
-                                <li className="mb-4">
-                                    <Link
-                                        className=" text-base font-medium text-gray-900 hover:text-gray-700"
-                                        to="/"
-                                    >
-                                        Privacy Policy
-                                    </Link>
-                                </li>
-                                <li>
-                                    <Link
-                                        className=" text-base font-medium text-gray-900 hover:text-gray-700"
-                                        to="/"
-                                    >
-                                        Licensing
-                                    </Link>
-                                </li>
-                            </ul>
-                        </div>
-                    </div>
-                </div>
+  const year = new Date().getFullYear();
+
+  return (
+    <footer className="bg-slate-950 text-slate-300">
+
+      <div className="mx-auto max-w-7xl px-6 py-16 lg:px-8">
+        <div className="grid gap-12 md:grid-cols-2 lg:grid-cols-4">
+          {/* Brand */}
+
+          <div className="lg:pr-10">
+            <div className="mb-6 flex items-center gap-3 rounded-3xl bg-slate-900/60 p-4 shadow-lg shadow-slate-950/10">
+              <Logo src="/newlogo.avif" alt="Pro Blog" width="48px" showText={false} />
+              <div>
+                <h2 className="text-xl font-bold text-white">ProBlog</h2>
+                <p className="text-sm text-slate-400">Publishing platform for writers.</p>
+              </div>
             </div>
-        </section>
-  )
-    
+            <p className="mt-4 text-sm leading-7 text-slate-400">
+              ProBlog is a modern publishing platform where writers
+              share ideas, inspire readers, and create meaningful stories
+              with the community.
+            </p>
+
+            <div className="mt-6 flex gap-3">
+              <span className="flex h-9 w-9 items-center justify-center rounded-full bg-slate-800 text-sm transition hover:bg-orange-500
+                hover:text-white">
+                f
+              </span>
+
+              <span className="flex h-9 w-9 items-center justify-center rounded-full bg-slate-800 text-sm transition hover:bg-orange-500
+                hover:text-white">
+                X
+              </span>
+
+              <span className="flex h-9 w-9 items-center justify-center rounded-full bg-slate-800 text-sm transition hover:bg-orange-500
+                hover:text-white">
+                ln
+              </span>
+            </div>
+
+          </div>
+
+          {/* Quick Links */}
+          <div>
+            <h3 className="mb-6 text-lg font-semibold text-white">
+              Quick Links
+            </h3>
+
+            <ul className="space-y-4">
+              <li>
+                <Link
+                  to="/"
+                  className="text-slate-400 transition hover:text-orange-400">
+                  Home
+                </Link>
+              </li>
+
+              <li>
+                <Link
+                  to="/all-posts"
+                  className="text-slate-400 transition hover:text-orange-400">
+                  All Posts
+                </Link>
+              </li>
+
+              <li>
+                <Link
+                  to="/add-post" 
+                  className="text-slate-400 transition hover:text-orange-400">
+                  Write a Blog
+                </Link>
+              </li>
+
+            </ul>
+          </div>
+
+          {/* Support */}
+          <div>
+            <h3 className=" mb-6 text-lg font-semibold text-white">
+              Support
+            </h3>
+
+            <ul className="space-y-4">
+              <li>
+                <Link
+                  to="/"
+                  className="text-slate-400 transition hover:text-orange-400">
+                  Help Center
+                </Link>
+              </li>
+
+              <li>
+                <Link
+                  to="/"
+                  className="text-slate-400 transition hover:text-orange-400">
+                  Contact
+                </Link>
+              </li>
+
+              <li>
+                <Link
+                  to="/"
+                  className="text-slate-400 transition hover:text-orange-400">
+                  FAQs
+                </Link>
+              </li>
+            </ul>
+          </div>
+
+          {/* Legal */}
+          <div>
+            <h3 className=" mb-6 text-lg font-semibold text-white">
+              Legal
+            </h3>
+
+            <ul className="space-y-4">
+              <li>
+                <Link
+                  to="/"
+                  className="text-slate-400 transition hover:text-orange-400">
+                  Privacy Policy
+                </Link>
+              </li>
+
+              <li>
+                <Link
+                  to="/"
+                  className="text-slate-400 transition hover:text-orange-400">
+                  Terms & Conditions
+                </Link>
+              </li>
+
+              <li>
+                <Link
+                  to="/"
+                  className="text-slate-400 transition hover:text-orange-400">
+                  Cookies Policy
+                </Link>
+              </li>
+            </ul>
+          </div>
+        </div>
+
+        {/* Bottom Bar */}
+
+        <div className=" mt-14 flex flex-col items-center justify-between gap-4 border-t border-slate-800 pt-8 text-sm text-slate-500 md:flex-row">
+          
+          <p> © {year} ProBlog. All rights reserved.</p>
+
+        </div>
+      </div>
+    </footer>
+
+  );
 }
+
+export default Footer;

@@ -1,91 +1,109 @@
+import React, { useState } from "react";
+import { Link, useNavigate } from "react-router-dom";
+import { login as authLogin } from "../store/authSlice";
+import { Input, Button } from "./index";
+import { useDispatch } from "react-redux";
+import authService from "../appwrite/auth";
+import { useForm } from "react-hook-form";
 
-import React , {useState} from "react"
-import { Link , useNavigate } from "react-router-dom"
-import {login as authLogin} from "../store/authSlice"
-import {Logo , Input , Button } from "./index"
-import { useDispatch } from "react-redux"
-import authService from "../appwrite/auth"
-import {useForm} from "react-hook-form"
+function Login() {
 
+  const navigate = useNavigate();
+  const dispatch = useDispatch();
 
-export default function Login(){
+  const { register, handleSubmit } = useForm();
+  const [error, setError] = useState("");
 
-    const navigate = useNavigate()
-    const dispatch = useDispatch()
-    const {register , handleSubmit} = useForm()
-    const [error , setError] = useState("")
+  const login = async (data) => {
+    setError("");
 
-    const login = async(data) => {
-        setError("")
-        try{
-            const session = await authService.login(data)
+    try {
+      const session = await authService.login(data);
 
-            if(session){
-                const userData = await authService.getCurrentUser()
+      if (session) {
+        const userData = await authService.getCurrentUser();
 
-                if(userData) dispatch(authLogin(userData));
-                navigate("/")
-            }
+        if (userData) {
+          dispatch(authLogin({ userData }));
         }
-        catch(error){
-            setError(error.message)
-        }
+
+        navigate("/");
+      }
+    } catch (error) {
+      setError(error.message);
     }
-    return(
-        <div className='flex items-center justify-center w-full'>
-            <div className={`mx-auto w-full max-w-lg bg-gray-100 rounded-xl p-10 border border-black/10`}>
-            <div className="mb-2 flex justify-center">
-                    <span className="inline-block w-full max-w-[100px]">
-                        <Logo width="100%" />
-                    </span>
-            </div>
+  };
 
-            <h2 className="text-center text-2xl font-bold leading-tight">Sign in to your account</h2>
-            <p className="mt-2 text-center text-base text-black/60">
-                Don&apos;t have any account?&nbsp;
-                <Link
-                    to="/signup"
-                    className="font-medium text-primary transition-all duration-200 hover:underline"
-                >
-                    Sign Up
-                </Link>
-            </p>
+  return (
+    <section className="min-h-[calc(100vh-64px)] bg-slate-50 flex items-center justify-center px-4 py-12">
+      <div className="w-full max-w-md rounded-3xl border border-slate-200 bg-white p-8 shadow-xl">
 
-            {error && <p className="text-red-600 mt-8 text-center">{error}</p>}
+        {/* Heading */}
 
-            <form onSubmit={handleSubmit(login)} className="mt-8">
-                <div className="space-y-5">
-                    <Input
-                    label = "Email: "
-                    placeholder = "Enter your email"
-                    type = "email"
-                    {...register("email" , {
-                        required: true,
-                        validate: {
-                            matchPatern: (value) => /^\w+([.-]?\w+)*@\w+([.-]?\w+)*(\.\w{2,3})+$/.test(value) ||
-                            "Email address must be a valid address"
-                        }
-                    })}
-                    />
+        <div className="text-center mb-8">
+          <h1 className="text-3xl font-bold text-slate-800">
+            Welcome Back 
+          </h1>
 
-                    <Input
-                    label="Password: "
-                    placeholder= "Enter your password"
-                    type="password"
-                    {...register("password" , {
-                        required: true
-                    })}
-                    />
-
-                    <Button type="submit" className="w-full">
-                        Sign in
-                    </Button>
-                </div>
-            </form>
-
-
-
-            </div>
+          <p className="mt-2 text-slate-500">
+            Sign in to continue to your account.
+          </p>
         </div>
-    )
+
+        {error && (
+          <div className="mb-6 rounded-xl border border-red-200 bg-red-50 px-4 py-3 text-center text-sm text-red-600">
+            {error}
+          </div>
+        )}
+
+        <form
+          onSubmit={handleSubmit(login)}
+          className="space-y-5"
+        >
+          <Input
+            label="Email"
+            type="email"
+            placeholder="Enter your email"
+            {...register("email", {
+              required: true,
+              validate: {
+                matchPatern: (value) =>
+                  /^\w+([.-]?\w+)*@\w+([.-]?\w+)*(\.\w{2,3})+$/.test(value) ||
+                  "Email address must be valid",
+              },
+            })}
+          />
+
+          <Input
+            label="Password"
+            type="password"
+            showPasswordToggle
+            placeholder="Enter your password"
+            {...register("password", {
+              required: true,
+            })}
+          />
+
+          <Button
+            type="submit"
+            className="w-full"
+            >
+            Sign In
+          </Button>
+        </form>
+
+        <p className="mt-8 text-center text-sm text-slate-500">
+          Don't have an account?{" "}
+          <Link
+            to="/signup"
+            className="font-semibold text-indigo-600 hover:text-indigo-700"
+          >
+            Create one
+          </Link>
+        </p>
+      </div>
+    </section>
+  );
 }
+
+export default Login;

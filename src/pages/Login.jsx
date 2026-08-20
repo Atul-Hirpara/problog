@@ -1,8 +1,6 @@
 
-// All ok
-
-import React from "react"
-import { Login as loginComponent } from "../components"
+import React from "react";
+import { Login as loginComponent } from "../components";
 
 function Login(){
     return(
@@ -12,4 +10,4 @@ function Login(){
     )
 }
 
-export default Login
+export default Login;

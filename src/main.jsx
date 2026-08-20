@@ -1,19 +1,17 @@
 
-// ALL ok
+import React from 'react';
+import { StrictMode } from 'react';
+import { createRoot } from 'react-dom/client';
+import './index.css';
+import App from './App.jsx';
+import { Provider } from 'react-redux';
+import store from "./store/store.js";
+import { createBrowserRouter, RouterProvider } from 'react-router-dom';
+import { AuthLayout, Login  } from './components/index.js';
 
-import React from 'react'
-import { StrictMode } from 'react'
-import { createRoot } from 'react-dom/client'
-import './index.css'
-import App from './App.jsx'
-import { Provider } from 'react-redux'
-import store from "./store/store.js"
-import { createBrowserRouter, RouterProvider } from 'react-router-dom'
-import { AuthLayout, Login  } from './components/index.js'
-
-import Home from './pages/Home.jsx'
+import Home from './pages/Home.jsx';
 import AddPost from "./pages/AddPost";
-import Signup from './pages/Signup.jsx'
+import Signup from './pages/Signup.jsx';
 import EditPost from "./pages/EditPost";
 import Post from "./pages/Post";
 import AllPosts from "./pages/AllPosts.jsx";

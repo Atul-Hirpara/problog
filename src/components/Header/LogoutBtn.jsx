@@ -1,23 +1,34 @@
-import React from "react"
-import { useDispatch } from "react-redux"
-import authService from "../../appwrite/auth"   //ERROR
-import  {logout}  from "../../store/authSlice"
+import { useDispatch } from "react-redux";
+import { LogOut } from "lucide-react";
+import authService from "../../appwrite/auth";
+import { logout } from "../../store/authSlice";
+import { useNavigate } from "react-router-dom";
 
-function LogoutBtn(){
+function LogoutBtn() {
+  
+  const dispatch = useDispatch();
+  const navigate = useNavigate();
 
-    const dispatch = useDispatch()
-    const logoutHandler = () => {
-        authService.logout().then(() => {
-            dispatch(logout())
-        })
-    }
+  const logoutHandler = () => {
+    authService.logout().then(() => {
+      dispatch(logout());
+      navigate("/login");
+    });
+  };
 
-    return(
-        <>
-        <button className="inline-block px-6 py-2 duration-200 hover:bg-blue-100 rounded-full" 
-        onClick={logoutHandler}>Logout</button>
-        </>
-    )
+  return (
+    <button
+      onClick={logoutHandler}
+      className="group flex items-center gap-2 rounded-xl border border-red-200 bg-red-50 px-4 py-2 text-sm font-semibold text-red-600
+        transition-all duration-300 hover:-translate-y-0.5 hover:border-red-500 hover:bg-red-500 hover:text-white hover:shadow-lg active:scale-95">
+
+      <LogOut
+        size={18}
+        className="transition-transform duration-300 group-hover:rotate-12"
+      />
+      Logout
+    </button>
+  );
 }
 
-export default LogoutBtn
+export default LogoutBtn;

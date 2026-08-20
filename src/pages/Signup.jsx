@@ -1,8 +1,6 @@
 
-// ALL ok
-
-import React from "react"
-import { Signup as SignupComponent } from "../components"
+import React from "react";
+import { Signup as SignupComponent } from "../components";
 
 function Signup(){
     return(
@@ -12,4 +10,4 @@ function Signup(){
     )
 }
 
-export default Signup
+export default Signup;

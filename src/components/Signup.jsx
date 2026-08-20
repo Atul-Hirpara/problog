@@ -1,101 +1,106 @@
+import React, { useState } from "react";
+import { Link, useNavigate } from "react-router-dom";
+import { login } from "../store/authSlice";
+import { Input, Button } from "./index.js";
+import { useDispatch } from "react-redux";
+import authService from "../appwrite/auth";
+import { useForm } from "react-hook-form";
 
-// ALL ok
+function Signup() {
+  const navigate = useNavigate();
+  const dispatch = useDispatch();
 
-import React , {useState} from "react"
-import { Link , useNavigate } from "react-router-dom"
-import {login} from "../store/authSlice"
-import {Logo , Input , Button } from "./index.js"
-import { useDispatch } from "react-redux"
-import authService from "../appwrite/auth"
-import {useForm} from "react-hook-form"
+  const [error, setError] = useState("");
+  const { register, handleSubmit } = useForm();
 
-export default function Signup(){
+  const create = async (data) => {
+    setError("");
 
-    const navigate = useNavigate()
-    const dispatch = useDispatch()
-    const [error , setError] = useState("")
-    const {register , handleSubmit} = useForm()
+    try {
+      const userData = await authService.createAccount(data);
 
-    const create = async (data) => {
-        setError("")
-
-        try{
-
-            const userData = await authService.createAccount(data)
-
-            if(userData){
-                const currentUser = await authService.getCurrentUser()
-                if(currentUser) dispatch(login({userData: currentUser}));
-                navigate("/")
-            }
-
-        }catch(error){
-            setError(error.message)
-        }
+      if (userData) {
+        navigate("/login");
+      }
+    } catch (error) {
+      setError(error.message);
     }
+  };
 
-    return(
-        <div className="flex items-center justify-center">
-            <div className={`mx-auto w-full max-w-lg bg-gray-100 rounded-xl p-10 border border-black/10`}>
-                <div className="mb-2 flex justify-center">
-                        <span className="inline-block w-full max-w-[100px]">
-                            <Logo width="100%" />
-                        </span>
-                </div>
+  return (
+    <section className="min-h-[calc(100vh-64px)] bg-slate-50 flex items-center justify-center px-4 py-12">
+      <div className="w-full max-w-md rounded-3xl border border-slate-200 bg-white p-8 shadow-xl">
 
-                <h2 className="text-center text-2xl font-bold leading-tight">Sign up to create account</h2>
-                <p className="mt-2 text-center text-base text-black/60">
-                    Already have an account?&nbsp;
-                    <Link
-                        to="/login"
-                        className="font-medium text-primary transition-all duration-200 hover:underline"
-                    >
-                        Sign In
-                    </Link>
-                </p>
+        {/* Heading */}
 
-                {error && <p className="text-red-600 mt-8 text-center">{error}</p>}
+        <div className="mb-8 text-center">
+          <h1 className="text-3xl font-bold text-slate-800">
+            Create Account 
+          </h1>
 
-                <form onSubmit={handleSubmit(create)}>
-                    <div className="space-y-5">
-                        
-                        <Input 
-                        label="Full name: "
-                        placeholder="Enter your full name "
-                        {...register("name" , {
-                            required:true
-                        })}
-                        />
-
-                        <Input
-                        label = "Email: "
-                        placeholder = "Enter your email"
-                        type = "email"
-                        {...register("email" , {
-                            required: true,
-                            validate: {
-                                matchPatern: (value) => /^\w+([.-]?\w+)*@\w+([.-]?\w+)*(\.\w{2,3})+$/.test(value) ||
-                                "Email address must be a valid address"
-                            }
-                        })}
-                        />
-
-                        <Input
-                        label="Password: "
-                        placeholder= "Enter your password"
-                        type="password"
-                        {...register("password" , {
-                            required: true
-                        })}
-                        />
-
-                        <Button type="submit" className="w-full">
-                            Create Account
-                        </Button>
-
-                    </div>
-                </form>
-            </div>
+          <p className="mt-2 text-slate-500">
+            Join our community and start sharing your stories.
+          </p>
         </div>
-    )
+
+        {error && (
+          <div className="mb-6 rounded-xl border border-red-200 bg-red-50 px-4 py-3 text-center text-sm text-red-600">
+            {error}
+          </div>
+        )}
+
+        <form onSubmit={handleSubmit(create)} className="space-y-5">
+
+          <Input
+            label="Full Name"
+            placeholder="Enter your full name"
+            {...register("name", {
+              required: true,
+            })}
+          />
+
+          <Input
+            label="Email"
+            type="email"
+            placeholder="Enter your email"
+            {...register("email", {
+              required: true,
+              validate: {
+                matchPatern: (value) =>
+                  /^\w+([.-]?\w+)*@\w+([.-]?\w+)*(\.\w{2,3})+$/.test(value) ||
+                  "Email address must be valid",
+              },
+            })}
+          />
+
+          <Input
+            label="Password"
+            type="password"
+            showPasswordToggle
+            placeholder="Create a password"
+            {...register("password", {
+              required: true,
+            })}
+          />
+
+          <Button type="submit" className="w-full">
+            Create Account
+          </Button>
+
+        </form>
+
+        <p className="mt-8 text-center text-sm text-slate-500">
+          Already have an account?{" "}
+          <Link
+            to="/login"
+            className="font-semibold text-indigo-600 hover:text-indigo-700"
+          >
+            Sign In
+          </Link>
+        </p>
+      </div>
+    </section>
+  );
 }
+
+export default Signup;

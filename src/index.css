@@ -1,1 +1,71 @@
 @import "tailwindcss";
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  min-width: 320px;
+  min-height: 100vh;
+  /* reserve space for fixed header (h-20 = 5rem) so content isn't hidden */
+  padding-top: 5rem;
+  background-color: #f8fafc; /* slate-50 */
+  color: #1e293b; /* slate-800 */
+  font-family: Inter, system-ui, sans-serif;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+a {
+  text-decoration: none;
+}
+
+button {
+  cursor: pointer;
+}
+
+img {
+  display: block;
+  max-width: 100%;
+}
+
+.browser-css.prose {
+  width: 100%;
+  max-width: 100%;
+}
+
+.browser-css.prose p,
+.browser-css.prose li,
+.browser-css.prose h1,
+.browser-css.prose h2,
+.browser-css.prose h3,
+.browser-css.prose h4,
+.browser-css.prose h5,
+.browser-css.prose h6,
+.browser-css.prose blockquote,
+.browser-css.prose pre,
+.browser-css.prose code {
+  word-break: break-word;
+  overflow-wrap: anywhere;
+}
+
+.browser-css.prose img,
+.browser-css.prose figure,
+.browser-css.prose table,
+.browser-css.prose iframe,
+.browser-css.prose video {
+  max-width: 100%;
+  width: 100%;
+}
+
+.browser-css.prose table {
+  display: block;
+  overflow-x: auto;
+}
+
+.browser-css.prose pre {
+  overflow-x: auto;
+}
